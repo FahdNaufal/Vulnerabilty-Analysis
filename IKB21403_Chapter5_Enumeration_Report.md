@@ -24,15 +24,17 @@
 - **Tool:** Nmap 7.993 with Npcap 1.90 (also provides `ncat`), plus the built-in Windows `ftp` and `ping`.
 - **Network:** both VMs are on an isolated VirtualBox Host-Only network (192.168.56.0/24). The victim is deliberately vulnerable and was never exposed to a real network.
 
-![Nmap version](https://app.notion.com/screenshots/setup-01-nmap-version.png)
+![Nmap version]<img width="690" height="120" alt="image" src="https://github.com/user-attachments/assets/dddf0768-037f-4d7e-b1b9-bc7103400ffa" />
 
 *Figure 1: Nmap installed on the attacker VM.*
 
-![Attacker ipconfig](https://app.notion.com/screenshots/setup-02-attacker-ipconfig.png)
+![Attacker ipconfig]<img width="608" height="377" alt="image" src="https://github.com/user-attachments/assets/48bc8a85-45d4-4128-a5d4-0586cea5ed15" />
+
 
 *Figure 2: Attacker network configuration (192.168.56.103 on Host-Only).*
 
-![Victim ifconfig](https://app.notion.com/screenshots/setup-03-victim-ifconfig.png)
+![Victim ifconfig]<img width="715" height="327" alt="image" src="https://github.com/user-attachments/assets/6d5ee9ef-7613-4369-9eda-33b9395ff668" />
+
 
 *Figure 3: Victim network configuration (192.168.56.105).*
 
@@ -40,7 +42,7 @@
 
 `netstat -tln` was run on Metasploitable to confirm which services were really listening, so the scan results could be checked against it.
 
-![Victim netstat](https://app.notion.com/screenshots/setup-04-victim-netstat.png)
+![Victim netstat]<img width="707" height="400" alt="image" src="https://github.com/user-attachments/assets/3b687ba5-2f9d-4b68-a646-363abe6d3cdb" />
 
 *Figure 4: Listening ports on the victim, including 21, 23, 25, 53, 80, 111, 445, 5432, 5900, 6000 and 8180.*
 
@@ -52,7 +54,8 @@
 - `nmap -O` (OS detection) needs raw packets, so it was not completed and Challenge 17 is not part of this report. The OS was instead identified through TTL (Challenge 5) and SMB OS discovery (Challenge 11).
 - Linux-only tools (`enum4linux`, `showmount`, `rpcinfo`) do not run on Windows. Equivalent Nmap NSE scripts (`rpcinfo`, `nfs-showmount`) were used.
 
-![Connect scan test](https://app.notion.com/screenshots/setup-05-connect-scan-test.png)
+![Connect scan test]<img width="533" height="183" alt="image" src="https://github.com/user-attachments/assets/ae899f1c-16b9-43b9-b829-b314b67d14bf" />
+
 
 *Figure 5: `-sT -Pn` shows ports 21, 22 and 80 open, confirming that the connect scan works.*
 
@@ -72,7 +75,8 @@ nmap -sT -Pn -F 192.168.56.105
 
 Fast scan
 
-![Fast scan](https://app.notion.com/screenshots/c02-nmap-fast-scan.png)
+![Fast scan]<img width="552" height="422" alt="image" src="https://github.com/user-attachments/assets/16f77a6b-0384-4004-9648-32bd8177de45" />
+
 
 Fast scan
 
@@ -106,7 +110,8 @@ ping 192.168.56.105
 
 TTL ping
 
-![TTL ping](https://app.notion.com/screenshots/c05-ttl-ping.png)
+![TTL ping]<img width="462" height="208" alt="image" src="https://github.com/user-attachments/assets/e3302c8a-a0ee-4bfe-9cc5-e129f13c2bd7" />
+
 
 TTL ping
 
@@ -131,7 +136,8 @@ VRFY fakeuser123
 
 SMTP VRFY
 
-![SMTP VRFY](https://app.notion.com/screenshots/c07-smtp-vrfy.png)
+![SMTP VRFY]<img width="717" height="136" alt="image" src="https://github.com/user-attachments/assets/7601b9cf-7ac6-4c2a-8137-198974f45d90" />
+
 
 SMTP VRFY
 
@@ -160,7 +166,8 @@ ncat 192.168.56.105 21
 
 FTP banner
 
-![FTP banner](https://app.notion.coms/creenshots/c09-ftp-banner.png)
+![FTP banner]<img width="398" height="53" alt="image" src="https://github.com/user-attachments/assets/b2dcc9c6-6919-4ce5-b6d9-ba9b9111690d" />
+
 
 FTP banner
 
@@ -185,7 +192,8 @@ ls
 
 Anonymous FTP
 
-![Anonymous FTP](https://app.notion.com/screenshots/c10-anonymous-ftp.png)
+![Anonymous FTP]<img width="402" height="215" alt="image" src="https://github.com/user-attachments/assets/3a5d0a00-c8e9-44fc-a484-b6b5e7b1ddbb" />
+
 
 Anonymous FTP
 
@@ -205,9 +213,10 @@ Anonymous FTP
 nmap -sT -Pn --script smb-os-discovery,smb-enum-shares,smb-enum-users -p445 192.168.56.105
 ```
 
-![SMB NSE part 1](https://app.notion.com/screenshots/c11-smb-nse-1.png)
+![SMB NSE part 1]<img width="712" height="692" alt="image" src="https://github.com/user-attachments/assets/b36816b6-99d8-4086-abb2-26b02a8d385b" />
 
-![SMB NSE part 2](https://app.notion.com/screenshots/c11-smb-nse-2.png)
+
+![SMB NSE part 2]<img width="623" height="218" alt="image" src="https://github.com/user-attachments/assets/b6d2a3b9-471d-41f2-8fc0-aaa6d56cba63" />
 
 **Findings:**
 
@@ -244,7 +253,7 @@ nmap -sT -Pn -sV -p111,2049 --script rpcinfo,nfs-showmount 192.168.56.105
 
 RPC and NFS
 
-![RPC and NFS](https://app.notion.com/screenshots/c19-c13-rpc-nfs.png)
+![RPC and NFS]<img width="711" height="442" alt="image" src="https://github.com/user-attachments/assets/9ada0047-7d24-4d06-b1e5-69c01294b6ce" />
 
 RPC and NFS
 
@@ -266,7 +275,8 @@ nmap -sT -Pn -sV 192.168.56.105
 
 Version detection
 
-![Version detection](https://app.notion.com/screenshots/c16-version-detection.png)
+![Version detection]<img width="717" height="572" alt="image" src="https://github.com/user-attachments/assets/8a487bed-3868-4803-9254-62bd4fcf552f" />
+
 
 Version detection
 
@@ -313,7 +323,8 @@ nmap -sT -Pn -sV -p111,2049 --script rpcinfo,nfs-showmount 192.168.56.105
 
 RPC and NFS
 
-![RPC and NFS](https://app.notion.com/screenshots/c19-c13-rpc-nfs.png)
+![RPC and NFS]<img width="711" height="442" alt="image" src="https://github.com/user-attachments/assets/30d6f927-0b0d-430d-90f4-256c482c5d24" />
+
 
 RPC and NFS
 
@@ -343,7 +354,8 @@ nmap -sT -Pn -p25 --script smtp-enum-users,smtp-open-relay 192.168.56.105
 
 SMTP NSE
 
-![SMTP NSE](https://app.notion.com/screenshots/c29-smtp-nse.png)
+![SMTP NSE]<img width="712" height="216" alt="image" src="https://github.com/user-attachments/assets/b5d2bb9d-720c-482d-959b-7d2a1ff94ce9" />
+
 
 SMTP NSE
 
